@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Efficient Backdoor Removal Through Natural Gradient Fine-tuning"
+type: software
+authors:
+  - family-names: Karim
+    given-names: Nazmul
+  - family-names: Arafat
+    given-names: Abdullah Al
+  - family-names: Khalid
+    given-names: Umar
+  - family-names: Guo
+    given-names: Zhishan
+  - family-names: Rahnavard
+    given-names: Nazanin
+repository-code: "https://github.com/nazmul-karim170/Natural-Gradient-Finetuning-Trojan-Defense"
+license: MIT
+keywords:
+  - backdoor defense
+  - natural gradient
+  - Fisher information
+  - fine-tuning
+preferred-citation:
+  type: article
+  title: "Efficient Backdoor Removal Through Natural Gradient Fine-tuning"
+  authors:
+    - family-names: Karim
+      given-names: Nazmul
+    - family-names: Arafat
+      given-names: Abdullah Al
+    - family-names: Khalid
+      given-names: Umar
+    - family-names: Guo
+      given-names: Zhishan
+    - family-names: Rahnavard
+      given-names: Nazanin
+  journal: "arXiv preprint arXiv:2306.17441"
+  year: 2023
+  url: "https://arxiv.org/abs/2306.17441"
