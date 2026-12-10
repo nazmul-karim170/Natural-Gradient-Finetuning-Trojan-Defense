@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="980" height="400" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">NGF: Natural Gradient Fine-tuning (Algorithm 1)</text>
+
+  <rect x="20" y="70" width="180" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="110" y="98" text-anchor="middle" font-weight="bold" fill="#0f172a">Clean set D_val</text>
+  <text x="110" y="118" text-anchor="middle" fill="#334155">1% of the training data</text>
+
+  <!-- network -->
+  <rect x="240" y="55" width="330" height="170" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="405" y="80" text-anchor="middle" font-weight="bold" fill="#0f172a">Backdoored model f_θ</text>
+  <rect x="258" y="95" width="200" height="95" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="358" y="135" text-anchor="middle" fill="#334155">backbone W_0,1 … W_L-2,L-1</text>
+  <text x="358" y="155" text-anchor="middle" fill="#334155">frozen</text>
+  <rect x="472" y="95" width="82" height="95" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <text x="513" y="135" text-anchor="middle" font-weight="bold" fill="#b91c1c">θ_L</text>
+  <text x="513" y="155" text-anchor="middle" fill="#334155">last layer</text>
+  <text x="405" y="212" text-anchor="middle" fill="#334155">only one layer is fine-tuned</text>
+  <line x1="200" y1="105" x2="238" y2="105" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- loss and update -->
+  <rect x="610" y="55" width="350" height="170" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="785" y="80" text-anchor="middle" font-weight="bold" fill="#0f172a">Each iteration</text>
+  <text x="625" y="108" fill="#0f172a">L = CE(Y, f_θ(X))</text>
+  <text x="640" y="128" fill="#0f172a">+ (η/2) Σ_j diag(F(θ_L,0))_j (θ_L,j − θ_L,0,j)²</text>
+  <text x="625" y="156" fill="#0f172a">F = E[ grad log p(y|x) grad log p(y|x)^T ] on θ_L</text>
+  <text x="625" y="184" fill="#0f172a">θ_L ← θ_L − α · F^-1 grad(L)    (natural gradient)</text>
+  <text x="625" y="210" fill="#64748b">θ_L,0: last layer of the initial backdoored model</text>
+  <line x1="570" y1="140" x2="608" y2="140" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <rect x="610" y="260" width="350" height="60" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  <text x="785" y="285" text-anchor="middle" font-weight="bold" fill="#0f172a">Purified model f_θp</text>
+  <text x="785" y="305" text-anchor="middle" fill="#334155">frozen backbone + purified θ_L</text>
+  <line x1="785" y1="225" x2="785" y2="258" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <rect x="20" y="260" width="550" height="120" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="40" y="286" font-weight="bold" fill="#0f172a">Key ideas</text>
+  <text x="40" y="310" fill="#334155">• Backdoored models sit in sharper minima than benign models.</text>
+  <text x="40" y="332" fill="#334155">• SGD on a single layer struggles to reach a smooth minimum (Table I);</text>
+  <text x="52" y="350" fill="#334155">a curvature-aware natural-gradient step does reach one.</text>
+  <text x="40" y="372" fill="#334155">• A Fisher-weighted regulariser keeps the parameters that matter for clean data.</text>
+</svg>
